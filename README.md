@@ -1,4 +1,4 @@
-# YouTube Quick Dismiss
+# Quick Dismiss for YouTube
 
 A Chrome extension that puts YouTube's **"Not interested"** and **"Don't recommend channel"** actions
 directly on every video card, so you no longer have to open the ⋮ menu each time.
@@ -37,6 +37,13 @@ YouTube tabs.
 - Menu entries are matched by their text (PL, EN, DE, FR, ES, IT, PT, UK, RU, CS, SK, HU, NL, TR, RO).
   If YouTube renames them or changes the page structure, update `PATTERNS` or the selectors at the top
   of `content.js`.
+
+## Disclaimer
+
+This is an independent, unofficial extension. It is not affiliated with, endorsed or sponsored by
+YouTube or Google. YouTube is a trademark of Google LLC.
+
+See [PRIVACY.md](PRIVACY.md) for the privacy policy (short version: no data is collected).
 
 ## Releasing (for developers)
 

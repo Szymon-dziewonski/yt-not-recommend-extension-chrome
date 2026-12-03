@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "YouTube – szybkie „Nie interesuje mnie”",
+  "name": "Quick Dismiss for YouTube",
   "version": "1.2.0",
-  "description": "Wyciąga z menu ⋮ przyciski „Nie interesuje mnie” i „Nie polecaj kanału” bezpośrednio na karty filmów.",
+  "description": "Adds one-click \"Not interested\" and \"Don't recommend channel\" buttons to YouTube video cards. Not affiliated with YouTube.",
   "permissions": [
     "storage"
   ],
