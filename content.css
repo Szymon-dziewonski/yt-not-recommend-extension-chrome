@@ -1,0 +1,82 @@
+.ytqa-host { position: relative !important; }
+
+.ytqa-bar {
+  display: flex;
+  gap: 6px;
+  z-index: 2000;
+  opacity: 0;
+  transition: opacity .15s ease;
+}
+.ytqa-item:hover .ytqa-bar,
+html.ytqa-always .ytqa-bar { opacity: 1; }
+
+/* --- tryb: prawy dolny róg karty filmu (przy opisie, poza miniaturką) --- */
+.ytqa-bar.ytqa-corner {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+}
+.ytqa-corner .ytqa-label { display: none; }
+.ytqa-corner .ytqa-btn {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .78);
+  color: #fff;
+}
+
+/* --- tryb: pod miniaturką (w opisie) --- */
+.ytqa-bar.ytqa-below {
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+.ytqa-below .ytqa-btn {
+  padding: 5px 10px;
+  border-radius: 14px;
+  background: var(--yt-spec-badge-chip-background, rgba(0, 0, 0, .06));
+  color: var(--yt-spec-text-primary, #0f0f0f);
+}
+
+/* --- wspólne --- */
+.ytqa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid #d3d3d3;
+  cursor: pointer;
+  font: 500 12px/1 Roboto, Arial, sans-serif;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.ytqa-btn:hover { background: #cc0000 !important; color: #fff !important; border-color: #cc0000; }
+.ytqa-btn svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ytqa-btn.ytqa-loading { opacity: .55; cursor: progress; }
+.ytqa-btn.ytqa-done { background: #2e7d32 !important; color: #fff !important; border-color: #2e7d32; cursor: default; }
+
+/* ukrycie menu ⋮ podczas automatycznego klikania */
+html.ytqa-busy ytd-popup-container,
+html.ytqa-busy tp-yt-iron-dropdown { opacity: 0 !important; }
+
+.ytqa-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 99999;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #323232;
+  color: #fff;
+  font: 14px Roboto, Arial, sans-serif;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .3);
+}

@@ -1,0 +1,16 @@
+{
+  "name": "yt-quick-dismiss",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Chrome extension: one-click \"Not interested\" / \"Don't recommend channel\" buttons on YouTube video cards.",
+  "license": "MIT",
+  "scripts": {
+    "changeset": "changeset",
+    "version-packages": "changeset version && node scripts/sync-manifest-version.mjs",
+    "release": "changeset tag",
+    "build:zip": "node scripts/build-zip.mjs"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.31.1"
+  }
+}
