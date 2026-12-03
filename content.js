@@ -36,7 +36,7 @@
     '#menu button'
   ];
 
-  let settings = { position: 'corner', always: true };
+  let settings = { enabled: true };
 
   // ---------- helpers ----------
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -245,26 +245,16 @@
     bar.appendChild(makeButton(item, 'video'));
     bar.appendChild(makeButton(item, 'channel'));
 
-    if (settings.position === 'below') {
-      bar.classList.add('ytqa-below');
-      const metaBlock = item.querySelector('ytd-video-meta-block');
-      const lockupText = item.querySelector('yt-lockup-metadata-view-model [class*="text-container"]');
-      const fallback = item.querySelector('yt-lockup-metadata-view-model, .yt-lockup-view-model__metadata, #meta, .metadata, #details');
-      if (lockupText) lockupText.appendChild(bar);
-      else if (metaBlock) metaBlock.after(bar);
-      else if (fallback) fallback.appendChild(bar);
-      else return;
-    } else {
-      // Prawy dolny róg całej karty (obok tekstu), poza miniaturką –
-      // podgląd odtwarzany po najechaniu na miniaturkę go nie zasłoni.
-      bar.classList.add('ytqa-corner');
-      item.classList.add('ytqa-host');
-      item.appendChild(bar);
-    }
+    // Prawy dolny róg całej karty (obok tekstu), poza miniaturką –
+    // podgląd odtwarzany po najechaniu na miniaturkę go nie zasłoni.
+    bar.classList.add('ytqa-corner');
+    item.classList.add('ytqa-host');
+    item.appendChild(bar);
     item.classList.add('ytqa-item');
   }
 
   function scan() {
+    if (!settings.enabled) return;
     for (const item of getItems()) inject(item);
   }
 
@@ -272,10 +262,6 @@
     document.querySelectorAll('.ytqa-bar').forEach((b) => b.remove());
     document.querySelectorAll('.ytqa-item').forEach((e) => e.classList.remove('ytqa-item'));
     document.querySelectorAll('.ytqa-host').forEach((e) => e.classList.remove('ytqa-host'));
-  }
-
-  function applySettings() {
-    document.documentElement.classList.toggle('ytqa-always', !!settings.always);
   }
 
   // ---------- start ----------
@@ -287,7 +273,6 @@
 
   chrome.storage.sync.get(settings, (s) => {
     settings = Object.assign(settings, s);
-    applySettings();
     scan();
     new MutationObserver(scheduleScan).observe(document.documentElement, { childList: true, subtree: true });
     window.addEventListener('yt-navigate-finish', scheduleScan);
@@ -295,8 +280,8 @@
 
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area !== 'sync') return;
-    for (const k in changes) settings[k] = changes[k].newValue;
-    applySettings();
+    if (!changes.enabled) return;
+    settings.enabled = changes.enabled.newValue !== false;
     reset();
     scan();
   });

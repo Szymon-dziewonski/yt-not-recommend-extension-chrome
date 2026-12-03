@@ -1,52 +1,50 @@
-# YouTube – szybkie „Nie interesuje mnie”
+# YouTube Quick Dismiss
 
-Rozszerzenie Chrome, które dodaje na kartach filmów YouTube dwa przyciski, żeby nie trzeba było
-za każdym razem otwierać menu ⋮:
+A Chrome extension that puts YouTube's **"Not interested"** and **"Don't recommend channel"** actions
+directly on every video card, so you no longer have to open the ⋮ menu each time.
 
-- 👁‍🗨 **Nie interesuje mnie** – to samo co ⋮ → „Nie interesuje mnie”
-- 👤✕ **Nie polecaj kanału** – to samo co ⋮ → „Nie polecaj kanału”
+![Quick dismiss buttons in the bottom-right corner of YouTube video cards](docs/screenshot.png)
 
-![Przyciski na karcie filmu – tryb „prawy dolny róg” i „pod opisem”](docs/screenshot.png)
+- 👁‍🗨 **Not interested** – same as ⋮ → "Not interested"
+- 👤✕ **Don't recommend channel** – same as ⋮ → "Don't recommend channel"
 
-Przyciski pojawiają się na stronie głównej, w panelu bocznym przy filmie, w wynikach wyszukiwania
-i w subskrypcjach (bez Shortsów).
+The buttons appear in the bottom-right corner of video cards on the home page, in the sidebar next to
+a video, in search results and in subscriptions (Shorts are skipped).
 
-## Jak to działa
+## How it works
 
-Po kliknięciu przycisku rozszerzenie otwiera w tle (niewidocznie) menu ⋮ danego filmu i klika
-odpowiednią pozycję. Działa to więc dokładnie jak ręczne kliknięcie, łącznie z „Cofnij”, które
-pokazuje YouTube. Rozszerzenie nie wysyła żadnych danych, a jedyne uprawnienie, jakiego potrzebuje,
-to `storage` (do zapamiętania ustawień).
+When you click a button, the extension opens that video's ⋮ menu in the background (hidden) and clicks
+the matching entry. It behaves exactly like doing it by hand, including the "Undo" option YouTube shows.
+The extension sends no data anywhere; its only permission is `storage`, used to remember the on/off setting.
 
-## Instalacja
+## Installation
 
-1. Pobierz `yt-quick-dismiss-vX.Y.Z.zip` z najnowszego
-   [wydania](https://github.com/Szymon-dziewonski/yt-not-recommend-extension-chrome/releases/latest).
-2. Rozpakuj ZIP do stałego folderu (Chrome ładuje rozszerzenie z tego miejsca).
-3. Otwórz `chrome://extensions`.
-4. Włącz **Tryb dewelopera** (prawy górny róg).
-5. Kliknij **Załaduj rozpakowane** i wskaż rozpakowany folder.
-6. Odśwież YouTube.
+1. Download `yt-quick-dismiss-vX.Y.Z.zip` from the
+   [latest release](https://github.com/Szymon-dziewonski/yt-not-recommend-extension-chrome/releases/latest).
+2. Unzip it into a permanent folder (Chrome loads the extension from there).
+3. Open `chrome://extensions`.
+4. Turn on **Developer mode** (top-right corner).
+5. Click **Load unpacked** and select the unzipped folder.
+6. Reload YouTube.
 
-## Ustawienia (ikonka rozszerzenia)
+## Settings
 
-- położenie przycisków: prawy dolny róg karty filmu, przy opisie (domyślnie) albo w linii pod opisem,
-- pokazywanie zawsze (domyślnie) albo tylko po najechaniu kursorem.
+Click the extension icon to turn the buttons **on or off**. The change applies immediately to open
+YouTube tabs.
 
-Zmiany działają od razu na otwartych kartach YouTube.
+## Notes
 
-## Uwagi
+- Menu entries are matched by their text (PL, EN, DE, FR, ES, IT, PT, UK, RU, CS, SK, HU, NL, TR, RO).
+  If YouTube renames them or changes the page structure, update `PATTERNS` or the selectors at the top
+  of `content.js`.
 
-- Pozycje menu są rozpoznawane po tekście (PL, EN, DE, FR, ES, IT, PT, UK, RU, CS, SK, HU, NL, TR, RO).
-  Jeśli YouTube zmieni nazwy albo strukturę strony, popraw `PATTERNS` lub selektory na początku `content.js`.
+## Releasing (for developers)
 
-## Wydania (dla deweloperów)
+Versioning is managed with [Changesets](https://github.com/changesets/changesets):
 
-Wersjonowaniem zarządza [Changesets](https://github.com/changesets/changesets):
+1. Add a changeset for your change: `npx changeset` (patch / minor / major + description).
+2. After it is merged into `main`, the **Release** workflow opens a "chore: release" PR that bumps the
+   version in `package.json` and `manifest.json` and updates `CHANGELOG.md`.
+3. Merging that PR creates the `vX.Y.Z` tag and a GitHub Release with the extension ZIP attached.
 
-1. Do zmiany dodaj changeset: `npx changeset` (patch / minor / major + opis).
-2. Po merge'u do `main` workflow **Release** otwiera PR „chore: release”, który podbija wersję
-   w `package.json` i `manifest.json` oraz dopisuje `CHANGELOG.md`.
-3. Merge tego PR tworzy tag `vX.Y.Z` i GitHub Release z dołączonym ZIP-em rozszerzenia.
-
-ZIP lokalnie: `npm run build:zip` (wynik w `dist/`).
+Build the ZIP locally with `npm run build:zip` (output in `dist/`).

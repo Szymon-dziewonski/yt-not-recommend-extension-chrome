@@ -1,15 +1,7 @@
-const defaults = { position: 'corner', always: true };
+const toggle = document.getElementById('enabled');
 
-chrome.storage.sync.get(defaults, (s) => {
-  const pos = s.position === 'below' ? 'below' : 'corner';
-  document.querySelector(`input[name="position"][value="${pos}"]`).checked = true;
-  document.getElementById('always').checked = s.always;
+chrome.storage.sync.get({ enabled: true }, (s) => {
+  toggle.checked = s.enabled !== false;
 });
 
-document.querySelectorAll('input[name="position"]').forEach((r) =>
-  r.addEventListener('change', () => chrome.storage.sync.set({ position: r.value }))
-);
-
-document.getElementById('always').addEventListener('change', (e) =>
-  chrome.storage.sync.set({ always: e.target.checked })
-);
+toggle.addEventListener('change', () => chrome.storage.sync.set({ enabled: toggle.checked }));

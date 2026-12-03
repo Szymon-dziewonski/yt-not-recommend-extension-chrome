@@ -3,23 +3,28 @@
 <head>
   <meta charset="utf-8">
   <style>
-    body { width: 260px; margin: 0; padding: 14px; font: 13px system-ui, sans-serif; color: #0f0f0f; }
-    h1 { font-size: 14px; margin: 0 0 10px; }
-    fieldset { border: 1px solid #ddd; border-radius: 8px; margin: 0 0 10px; padding: 8px 10px; }
-    legend { padding: 0 4px; color: #555; }
-    label { display: flex; align-items: center; gap: 6px; margin: 4px 0; cursor: pointer; }
-    .hint { color: #777; font-size: 11px; margin: 0; }
+    body { width: 240px; margin: 0; padding: 14px; font: 13px system-ui, sans-serif; color: #0f0f0f; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
+    .title { font-size: 14px; font-weight: 600; }
+    .switch { position: relative; flex: none; width: 40px; height: 22px; }
+    .switch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+    .track { position: absolute; inset: 0; border-radius: 11px; background: #ccc; transition: background .15s; pointer-events: none; }
+    .track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .15s; }
+    .switch input:checked + .track { background: #cc0000; }
+    .switch input:checked + .track::after { transform: translateX(18px); }
+    .switch input:focus-visible + .track { outline: 2px solid #065fd4; outline-offset: 2px; }
+    .hint { color: #777; font-size: 11px; margin: 10px 0 0; }
   </style>
 </head>
 <body>
-  <h1>Szybkie „Nie interesuje mnie”</h1>
-  <fieldset>
-    <legend>Położenie przycisków</legend>
-    <label><input type="radio" name="position" value="corner"> Prawy dolny róg karty (przy opisie)</label>
-    <label><input type="radio" name="position" value="below"> Pod miniaturką (przy opisie)</label>
-  </fieldset>
-  <label><input type="checkbox" id="always"> Pokazuj zawsze (nie tylko po najechaniu)</label>
-  <p class="hint">Zmiany działają od razu na otwartych kartach YouTube.</p>
+  <label class="row" for="enabled">
+    <span class="title">Szybkie „Nie interesuje mnie”</span>
+    <span class="switch">
+      <input type="checkbox" id="enabled" role="switch">
+      <span class="track"></span>
+    </span>
+  </label>
+  <p class="hint">Zmiana działa od razu na otwartych kartach YouTube.</p>
   <script src="popup.js"></script>
 </body>
 </html>
