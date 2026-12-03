@@ -1,11 +1,11 @@
 # Changesets
 
-Każda zmiana, która ma trafić do wydania, potrzebuje pliku changeset:
+Every change that should be released needs a changeset file:
 
 ```sh
 npx changeset
 ```
 
-Wybierz typ wersji (patch / minor / major) i opisz zmianę. Po merge'u do `main` workflow
-**Release** otworzy PR „Version Packages”; jego merge podbija wersję (`package.json` + `manifest.json`),
-dopisuje `CHANGELOG.md`, tworzy tag i GitHub Release z ZIP-em rozszerzenia.
+Pick the bump type (patch / minor / major) and describe the change. After it is merged into `main`,
+the **Release** workflow opens a "chore: release" PR; merging it bumps the version (`package.json` +
+`manifest.json`), updates `CHANGELOG.md`, and creates a tag and a GitHub Release with the extension ZIP.

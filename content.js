@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  // Teksty pozycji menu w różnych językach interfejsu YouTube (porównywane po normalizacji, "zawiera").
+  // Menu entry texts in various YouTube UI languages (compared after normalization, "contains").
   const PATTERNS = {
     video: [
       'nie interesuje mnie', 'not interested', 'kein interesse', 'pas intéressé', 'pas interesse',
@@ -100,17 +100,17 @@
     toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3000);
   }
 
-  // ---------- znajdowanie elementów YouTube ----------
+  // ---------- finding YouTube elements ----------
   function getItems() {
     return [...document.querySelectorAll(ITEM_SEL)].filter((el) => {
-      // ytd-rich-item-renderer z nowym yt-lockup-view-model w środku -> obsługujemy wewnętrzny
+      // ytd-rich-item-renderer wrapping the new yt-lockup-view-model -> handle the inner one
       if (el.tagName !== 'YT-LOCKUP-VIEW-MODEL' && el.querySelector('yt-lockup-view-model')) return false;
-      // tylko filmy (bez shortsów, kanałów itp.)
+      // videos only (no Shorts, channels, etc.)
       return !!el.querySelector('a[href*="/watch?v="]');
     });
   }
 
-  // Etykiety przycisku ⋮ (aria-label) w różnych językach – zapas, gdy zmienią się klasy.
+  // ⋮ button labels (aria-label) in various languages – fallback in case class names change.
   const MENU_LABELS = [
     'więcej działań', 'menu czynności', 'działania', 'more actions', 'action menu', 'actions',
     'weitere aktionen', 'aktionsmenü', "plus d'actions", "menu d'actions", 'más acciones',
@@ -132,11 +132,11 @@
       return l && MENU_LABELS.some((p) => l.includes(p));
     });
     if (byLabel) return byLabel;
-    // ostatnia deska ratunku: przycisk otwierający menu w części z opisem
+    // last resort: a menu-opening button in the metadata part
     return btns.find((b) => b.getAttribute('aria-haspopup') && !b.closest('a[href*="/watch"]')) || null;
   }
 
-  // Niektóre wersje YouTube renderują ⋮ dopiero po najechaniu na kartę.
+  // Some YouTube versions render ⋮ only after the card is hovered.
   function hover(item) {
     const targets = [item, item.querySelector('yt-lockup-metadata-view-model, #details, #meta')].filter(Boolean);
     for (const t of targets) {
@@ -169,7 +169,7 @@
     document.dispatchEvent(new KeyboardEvent('keydown', opts));
   }
 
-  // ---------- akcja ----------
+  // ---------- action ----------
   let queue = Promise.resolve();
   const enqueue = (fn) => {
     const p = queue.then(fn, fn);
@@ -178,7 +178,7 @@
   };
 
   async function runAction(bar, fallbackItem, kind) {
-    // YouTube potrafi podmienić element karty – bierz aktualnego rodzica paska.
+    // YouTube may swap the card element – use the bar's current parent.
     const item = (bar.isConnected && bar.closest(ITEM_SEL)) || fallbackItem;
     let menuBtn = findMenuButton(item);
     if (!menuBtn) {
@@ -186,20 +186,20 @@
       menuBtn = await waitFor(() => findMenuButton(item), 1000);
     }
     if (!menuBtn) {
-      console.warn('[ytqa] Nie znaleziono przycisku ⋮ w:', item);
-      throw new Error('Nie znaleziono przycisku ⋮ dla tego filmu.');
+      console.warn('[ytqa] ⋮ button not found in:', item);
+      throw new Error('Could not find the ⋮ button for this video.');
     }
 
     const html = document.documentElement;
-    html.classList.add('ytqa-busy'); // ukrywa wyskakujące menu na czas operacji
+    html.classList.add('ytqa-busy'); // hides the popup menu during the operation
     try {
       menuBtn.click();
       const entry = await waitFor(() => findMenuEntry(kind), 2500);
       if (!entry) {
         closeMenu();
         throw new Error(kind === 'video'
-          ? 'Brak opcji „Nie interesuje mnie” w menu tego elementu.'
-          : 'Brak opcji „Nie polecaj kanału” w menu tego elementu.');
+          ? 'No "Not interested" option in this item\'s menu.'
+          : 'No "Don\'t recommend channel" option in this item\'s menu.');
       }
       entry.click();
       await sleep(300);
@@ -212,7 +212,7 @@
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'ytqa-btn ytqa-' + kind;
-    const label = kind === 'video' ? 'Nie interesuje mnie' : 'Nie polecaj kanału';
+    const label = kind === 'video' ? 'Not interested' : "Don't recommend channel";
     b.title = label;
     b.setAttribute('aria-label', label);
     b.appendChild(ICONS[kind]());
@@ -221,7 +221,7 @@
     span.textContent = label;
     b.appendChild(span);
 
-    // Nie pozwól YouTube potraktować kliknięcia jako wejścia w film / podglądu.
+    // Don't let YouTube treat the click as opening the video / preview.
     for (const ev of ['mousedown', 'mouseup', 'pointerdown', 'pointerup', 'touchstart', 'dblclick']) {
       b.addEventListener(ev, (e) => e.stopPropagation());
     }
@@ -245,8 +245,8 @@
     bar.appendChild(makeButton(item, 'video'));
     bar.appendChild(makeButton(item, 'channel'));
 
-    // Prawy dolny róg całej karty (obok tekstu), poza miniaturką –
-    // podgląd odtwarzany po najechaniu na miniaturkę go nie zasłoni.
+    // Bottom-right corner of the whole card (next to the text), outside the thumbnail –
+    // the hover preview playing on the thumbnail won't cover it.
     bar.classList.add('ytqa-corner');
     item.classList.add('ytqa-host');
     item.appendChild(bar);

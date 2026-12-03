@@ -25,9 +25,9 @@ jobs:
 
       - run: npm ci
 
-      # Są changesety -> otwiera/aktualizuje PR "Version Packages".
-      # Brak changesetów (np. po merge'u tego PR) -> `changeset tag` tworzy tag vX.Y.Z,
-      # akcja pushuje go i zakłada GitHub Release z wpisem z CHANGELOG.md.
+      # Pending changesets -> opens/updates the "chore: release" PR.
+      # No changesets (e.g. after that PR is merged) -> `changeset tag` creates the vX.Y.Z tag,
+      # the action pushes it and creates a GitHub Release from the CHANGELOG.md entry.
       - name: Version PR or tag release
         id: changesets
         uses: changesets/action@v1

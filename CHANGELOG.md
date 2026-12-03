@@ -4,4 +4,4 @@
 
 ### Minor Changes
 
-- Pierwsze publiczne wydanie: przyciski „Nie interesuje mnie” i „Nie polecaj kanału” na kartach filmów YouTube, wybór położenia przycisków i trybu wyświetlania w popupie rozszerzenia.
+- First public release: "Not interested" and "Don't recommend channel" buttons on YouTube video cards, with button position and visibility options in the extension popup.

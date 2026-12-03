@@ -72,5 +72,5 @@ https://github.com/Szymon-dziewonski/yt-not-recommend-extension-chrome/blob/main
 ## Graphics
 
 - Icon: `icons/icon128.png`
-- Screenshot (1280×800 or 640×400 required): based on `docs/screenshot.png` – resize/pad to the
-  required size. Do not use the YouTube logo in any image.
+- Screenshots (1280×800): `docs/store/screenshot-1.png`, `docs/store/screenshot-2.png`,
+  `docs/store/screenshot-3.png` – upload in this order. They contain no YouTube logo.
